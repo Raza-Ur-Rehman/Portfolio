@@ -1,4 +1,6 @@
 //****node modules***
+import { useEffect } from 'react'
+import { Route, useLocation } from 'react-router-dom'
 import { ReactLenis, useLenis } from 'lenis/react'
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -10,17 +12,57 @@ gsap.registerPlugin(useGSAP);
 import { ToastContainer } from "react-toastify"
 import About from "./components/About"
 import Contact from "./components/Contact"
+import CustomCursor from "./components/CustomCursor"
 import Header from "./components/Header"
 import Hero from "./components/Hero"
+import Services from "./components/Services"
 import Skill from "./components/Skill"
+import Start from "./components/Start"
 import Work from "./components/Work"
 import Footer from "./components/Footer"
-import { element } from 'prop-types';
+import Seo from "./components/Seo"
+import Privacy from "./components/Privacy"
+import NotFound from "./components/NotFound"
+import PageTransition from "./components/PageTransition"
+import { AboutPreview, ContactPreview, ServicesPreview, StackPreview, WorkPreview } from "./components/HomePreviews"
+
+const Home = () => (
+  <>
+    <Hero />
+    <Start />
+    <WorkPreview />
+    <ServicesPreview />
+    <StackPreview />
+    <AboutPreview />
+    <ContactPreview />
+  </>
+);
+
+const ScrollManager = () => {
+  const lenis = useLenis();
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      lenis?.scrollTo(hash);
+    } else {
+      lenis?.scrollTo(0, { immediate: true });
+    }
+  }, [lenis, hash]);
+
+  return null;
+};
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const App = () => {
-
   useGSAP(() => {
     const elements = gsap.utils.toArray('.reveal-up');
+
+    if (prefersReducedMotion()) {
+      gsap.set(elements, { y: 0, opacity: 1 });
+      return;
+    }
 
     elements.forEach((element)=> {
       gsap.to(element, {
@@ -42,22 +84,26 @@ const App = () => {
 });
 
   return (
-    <>
-    <ReactLenis root options={{ smooth: true, lerp: 0.1 }} />
-   <Header />
-    <main>
-      <ToastContainer />
-      <Hero />
-      <About />
-      <Skill />
-      <Work />
-      <Contact />
+    <ReactLenis root options={{ smoothWheel: !prefersReducedMotion(), lerp: 0.1 }}>
+      <Header />
+      <CustomCursor />
+      <ScrollManager />
+      <Seo />
+      <main>
+        <ToastContainer />
+        <PageTransition>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/stack" element={<Skill />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<NotFound />} />
+        </PageTransition>
+      </main>
       <Footer />
-    </main>
-
-
-
-    </>
+    </ReactLenis>
   )
 }
 

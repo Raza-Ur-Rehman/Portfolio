@@ -1,34 +1,48 @@
 export const sitemap = [
   {
     label: 'Home',
-    href: '#'
+    to: '/'
   },
   {
     label: 'About',
-    href: '#about'
+    to: '/about'
+  },
+  {
+    label: 'Services',
+    to: '/services'
+  },
+  {
+    label: 'Stack',
+    to: '/stack'
   },
   {
     label: 'Work',
-    href: '#work'
-  },
-  {
-    label: 'Reviews',
-    href: '#reviews'
+    to: '/work'
   },
   {
     label: 'Contact me',
-    href: '#contact'
+    to: '/contact'
+  },
+  {
+    label: 'Privacy',
+    to: '/privacy'
   }
 ];
 
+import { WHATSAPP_URL } from './whatsapp';
+
 export const socials = [
   {
+    label: 'WhatsApp',
+    href: WHATSAPP_URL
+  },
+  {
     label: 'GitHub',
-    href: 'https://www.github.com/Raza-ur-Rehman'
+    href: 'https://github.com/devraza786/'
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/raza-ur-rehman786/'
+    href: 'https://www.linkedin.com/in/raza-ur-rehman786'
   },
   {
     label: 'Twitter X',

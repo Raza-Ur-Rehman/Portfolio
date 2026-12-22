@@ -1,53 +1,73 @@
 import PropTypes from "prop-types";
 
-const ProjectCard = ({ imgSrc, title, tags, projectLink, classes }) => {
+export const ProjectMonogram = ({ title }) => {
+  const initials = title
+    .replace(/[^A-Za-z0-9\s]/g, "")
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+
   return (
-
-
-    <div className={"relative p-4 rounded-2xl bg-zinc-800 hover:inset ring-zinc-50/5 transition-colors" + classes}>
-
-      <figure className="img-box aspect-square rounded-lg mb-4 ">
-
-        <img src={imgSrc} alt={title} loading="lazy" className="img-cover" />
-
-      </figure>
-
-      <div className=" flex items-center justify-between gap-4 ">
-        <div>
-          <h3 className="title-1 mb-3 ">{title}</h3>
-          
-          <div className="flex flex-wrap items-center gap-2">
-            {tags.map((lable, key) => (
-              <span key={key} className="h-8 text-sm text-zinc-400 bg-zinc-50/5 grid items-center px-3 rounded-xl">
-                {lable}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="w-11 h-11 rounded-lg grid place-items-center bg-sky-400 text-zinc-950 shrink-0">
-          <span className="material-symbols-rounded" aria-hidden="true">
-            arrow_outward
-          </span>
-        </div>
-      </div>
-
-
-      <a
-        href={projectLink ? projectLink : "#"}
-        target="_blank"
-        className="absolute inset-0"
-      ></a>
+    <div
+      aria-hidden="true"
+      className="flex h-full w-full items-center justify-center bg-neutral-50 font-grotesk text-[64px] font-medium leading-none tracking-[-0.04em] text-spec-ink"
+    >
+      {initials}
     </div>
   );
 };
 
+ProjectMonogram.propTypes = {
+  title: PropTypes.string.isRequired,
+};
+
+const ProjectCard = ({ number, imgSrc, title, tags, projectLink, tint }) => {
+  return (
+    <a
+      href={projectLink || "#"}
+      target="_blank"
+      rel="noreferrer"
+      className={
+        "group flex flex-col gap-4 p-4 border border-black/10 transition-colors hover:border-spec-ink " + tint
+      }
+    >
+      <div className="flex items-center justify-between font-mono-ui text-[10px] uppercase tracking-wide">
+        <span>[ {number} ]</span>
+        <span className="text-neutral-500 group-hover:text-spec-ink">
+          Live{" "}
+          <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none">
+            ↗
+          </span>
+        </span>
+      </div>
+      <div className="aspect-[4/3] overflow-hidden border border-black/10 bg-white">
+        {imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <ProjectMonogram title={title} />
+        )}
+      </div>
+      <div>
+        <p className="font-grotesk text-[22px] font-medium leading-tight tracking-[-0.02em]">{title}</p>
+        <p className="mt-2 font-mono-ui text-[10px] uppercase tracking-wide text-neutral-500">{tags.join(" / ")}</p>
+      </div>
+    </a>
+  );
+};
+
 ProjectCard.propTypes = {
-  imgSrc: PropTypes.string.isRequired,
+  number: PropTypes.string.isRequired,
+  imgSrc: PropTypes.string,
   title: PropTypes.string.isRequired,
   tags: PropTypes.array.isRequired,
   projectLink: PropTypes.string,
-  classes: PropTypes.string,
+  tint: PropTypes.string,
 };
 
 export default ProjectCard;
